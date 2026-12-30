@@ -290,10 +290,10 @@
         <div class="glass-card rounded-3xl p-6 mt-8" data-aos="zoom-in" data-aos-delay="100">
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-sage flex items-center justify-center shadow-md">
-              <span class="font-display text-2xl font-bold text-gold-light">BCA</span>
+              <span id="acc-bank-short" class="font-display text-2xl font-bold text-gold-light">BCA</span>
             </div>
             <div class="text-left">
-              <p class="font-body text-[0.65rem] tracking-widest uppercase text-sage/70">Bank BCA</p>
+              <p id="acc-bank-label" class="font-body text-[0.65rem] tracking-widest uppercase text-sage/70">Bank BCA</p>
               <p id="acc-number" class="font-display text-2xl font-semibold tracking-wider text-sage-dark">1234567890</p>
               <p id="acc-name" class="font-body text-xs text-sage/80">a.n. Mempelai</p>
             </div>
@@ -556,7 +556,6 @@
           document.getElementById("cover-nama").textContent = cfg.nama_mempelai;
           document.getElementById("hero-nama").textContent = cfg.nama_mempelai;
           document.getElementById("footer-nama").textContent = cfg.nama_mempelai;
-          document.getElementById("acc-name").textContent = "a.n. " + cfg.nama_mempelai;
           document.getElementById("cover-tanggal").textContent = cfg.tanggal_tampil;
           document.getElementById("detail-tanggal-akad").textContent = cfg.tanggal_tampil;
           document.getElementById("detail-tanggal-resepsi").textContent = cfg.tanggal_tampil;
@@ -568,6 +567,19 @@
           document.getElementById("detail-alamat-resepsi").textContent = cfg.alamat;
           document.getElementById("detail-maps-akad").href = cfg.link_maps || "#";
           document.getElementById("detail-maps-resepsi").href = cfg.link_maps || "#";
+
+          // Amplop Digital & Musik Latar dari Google Sheets
+          if (cfg.nama_bank) {
+            document.getElementById("acc-bank-short").textContent = String(cfg.nama_bank).substring(0, 3).toUpperCase();
+            document.getElementById("acc-bank-label").textContent = "Bank " + cfg.nama_bank;
+          }
+          if (cfg.no_rekening) {
+            document.getElementById("acc-number").textContent = cfg.no_rekening;
+          }
+          document.getElementById("acc-name").textContent = "a.n. " + (cfg.atas_nama || cfg.nama_mempelai);
+          if (cfg.link_musik) {
+            bgm.src = cfg.link_musik;
+          }
 
           if (cfg.foto_cover) {
             document.getElementById("hero-photo").src = cfg.foto_cover;
