@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Edit Undangan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen py-8 px-4">
+
+  <div class="max-w-lg mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-bold text-stone-900">Panel Edit Undangan</h1>
+      <p id="slug-badge" class="text-xs text-stone-500 mt-1">Slug: -</p>
+    </div>
+
+    <!-- Form Login PIN -->
+    <div id="login-card" class="bg-white rounded-2xl shadow-md p-6 border border-stone-200">
+      <h2 class="font-semibold text-base mb-1">Masukkan PIN Akses</h2>
+      <p class="text-xs text-stone-500 mb-4">Gunakan PIN yang diberikan untuk mengubah isi & foto undangan.</p>
+
+      <form id="login-form" class="space-y-4">
+        <input type="password" id="input-pin" required placeholder="Contoh: 123456"
+          class="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <button type="submit" id="btn-login"
+          class="w-full bg-stone-900 hover:bg-stone-800 text-white font-medium text-sm py-2.5 rounded-lg transition">
+          Masuk
+        </button>
+        <p id="login-error" class="text-xs text-rose-600 text-center hidden"></p>
+      </form>
+    </div>
+
+    <!-- Form Edit Data Undangan -->
+    <div id="editor-card" class="hidden bg-white rounded-2xl shadow-md p-6 border border-stone-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h2 class="font-semibold text-base">Isi Data Undangan</h2>
+        <a id="preview-link" href="#" target="_blank" class="text-xs text-amber-600 hover:underline font-medium">
+          Lihat Undangan ↗
+        </a>
+      </div>
+
+      <form id="editor-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Nama Mempelai</label>
+          <input type="text" id="edit-nama" required
+            class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Tanggal Tampil</label>
+            <input type="text" id="edit-tanggal" placeholder="Minggu, 14 Februari 2027"
+              class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Format Countdown (ISO)</label>
+            <input type="text" id="edit-countdown" placeholder="2027-02-14T08:00:00+07:00"
+              class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Jam Akad</label>
+            <input type="text" id="edit-akad" placeholder="08.00 - 10.00 WIB"
+              class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Jam Resepsi</label>
+            <input type="text" id="edit-resepsi" placeholder="11.00 - 14.00 WIB"
+              class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Nama Tempat</label>
+          <input type="text" id="edit-tempat"
+            class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Alamat Lengkap</label>
+          <textarea id="edit-alamat" rows="2"
+            class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Link Google Maps (URL polos)</label>
+          <input type="url" id="edit-maps" placeholder="https://maps.google.com/..."
+            class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-700 mb-1">Foto Cover (Opsional, JPG/PNG)</label>
+          <input type="file" id="edit-foto" accept="image/*"
+            class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-700 file:font-medium hover:file:bg-amber-200" />
+          <img id="foto-preview" src="" alt="Preview" class="hidden mt-3 w-full h-40 object-cover rounded-xl border border-stone-200" />
+        </div>
+
+        <button type="submit" id="btn-save"
+          class="w-full bg-amber-600 hover:bg-amber-500 text-white font-medium text-sm py-2.5 rounded-lg shadow transition">
+          Simpan Perubahan
+        </button>
+
+        <p id="save-feedback" class="text-xs text-center hidden"></p>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx1klAgv7GBPSn9_b-ytp8407CZ9cO3u-x2UIYwVDzlcgyLGP_3qqYIKMPFj8JPl1HE/exec';
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get('id') || '').trim().toLowerCase();
+    let currentPin = '';
+
+    document.getElementById('slug-badge').textContent = slug ? `ID Undangan: ${slug}` : 'Tambahkan ?id=nama-undangan di URL';
+
+    // Login PIN
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login');
+      const errEl = document.getElementById('login-error');
+      const pin = document.getElementById('input-pin').value.trim();
+
+      if (!slug) {
+        errEl.textContent = 'Parameter ?id= wajib ada di URL.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verify_pin', slug, pin })
+        });
+        const result = await res.json();
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'PIN salah.');
+        }
+
+        currentPin = pin;
+        const cfg = result.config;
+        document.getElementById('edit-nama').value = cfg.nama_mempelai || '';
+        document.getElementById('edit-tanggal').value = cfg.tanggal_tampil || '';
+        document.getElementById('edit-countdown').value = cfg.tanggal_countdown || '';
+        document.getElementById('edit-akad').value = cfg.jam_akad || '';
+        document.getElementById('edit-resepsi').value = cfg.jam_resepsi || '';
+        document.getElementById('edit-tempat').value = cfg.nama_tempat || '';
+        document.getElementById('edit-alamat').value = cfg.alamat || '';
+        document.getElementById('edit-maps').value = cfg.link_maps || '';
+        document.getElementById('preview-link').href = `index.html?id=${encodeURIComponent(slug)}`;
+
+        if (cfg.foto_cover) {
+          const img = document.getElementById('foto-preview');
+          img.src = cfg.foto_cover;
+          img.classList.remove('hidden');
+        }
+
+        document.getElementById('login-card').classList.add('hidden');
+        document.getElementById('editor-card').classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    });
+
+    // Simpan perubahan & upload foto Base64
+    document.getElementById('editor-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save');
+      const feedback = document.getElementById('save-feedback');
+      const fileInput = document.getElementById('edit-foto');
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      feedback.className = 'text-xs text-center hidden';
+
+      try {
+        const payload = {
+          action: 'update_config',
+          slug: slug,
+          pin: currentPin,
+          nama_mempelai: document.getElementById('edit-nama').value.trim(),
+          tanggal_tampil: document.getElementById('edit-tanggal').value.trim(),
+          tanggal_countdown: document.getElementById('edit-countdown').value.trim(),
+          jam_akad: document.getElementById('edit-akad').value.trim(),
+          jam_resepsi: document.getElementById('edit-resepsi').value.trim(),
+          nama_tempat: document.getElementById('edit-tempat').value.trim(),
+          alamat: document.getElementById('edit-alamat').value.trim(),
+          link_maps: document.getElementById('edit-maps').value.trim()
+        };
+
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const base64Data = await fileToBase64(file);
+          payload.foto_base64 = base64Data.split(',')[1];
+          payload.foto_mime = file.type;
+        }
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Gagal menyimpan.');
+        }
+
+        if (result.foto_cover) {
+          const img = document.getElementById('foto-preview');
+          img.src = result.foto_cover;
+          img.classList.remove('hidden');
+        }
+
+        fileInput.value = '';
+        feedback.textContent = 'Berhasil disimpan! Perubahan langsung tampil di undangan.';
+        feedback.className = 'text-xs text-center text-emerald-600 font-medium block';
+      } catch (err) {
+        feedback.textContent = 'Gagal menyimpan: ' + err.message;
+        feedback.className = 'text-xs text-center text-rose-600 font-medium block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan';
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>
